@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ambulance Booking</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<h2>Book Ambulance</h2>
+
+<form id="ambulanceForm">
+
+<input
+type="text"
+id="pickup"
+placeholder="Pickup Location"
+required>
+
+<input
+type="text"
+id="hospital"
+placeholder="Hospital Name"
+required>
+
+<button>
+Book Ambulance
+</button>
+
+</form>
+
+<script>
+
+document
+.getElementById(
+"ambulanceForm"
+)
+.addEventListener(
+"submit",
+function(e){
+
+e.preventDefault();
+
+alert(
+"Ambulance Requested Successfully"
+);
+
+});
+
+</script>
+
+</body>
+</html>

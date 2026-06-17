@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blood Donors</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<h2>Blood Donor Search</h2>
+
+<select id="bloodSearch">
+
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>AB+</option>
+<option>AB-</option>
+<option>O+</option>
+<option>O-</option>
+
+</select>
+
+<button onclick="searchDonor()">
+Search
+</button>
+
+<div id="results"></div>
+
+<script>
+
+function searchDonor(){
+
+let blood =
+document.getElementById(
+"bloodSearch"
+).value;
+
+let results =
+document.getElementById(
+"results"
+);
+
+results.innerHTML="";
+
+for(let i=0;i<localStorage.length;i++){
+
+let key=
+localStorage.key(i);
+
+let user=
+JSON.parse(
+localStorage.getItem(key)
+);
+
+if(
+user &&
+user.blood===blood
+){
+
+results.innerHTML+=`
+
+<div class="card">
+
+<h3>${user.name}</h3>
+
+<p>${user.phone}</p>
+
+<p>${user.blood}</p>
+
+</div>
+
+`;
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
